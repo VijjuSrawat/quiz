@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Technology Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 10px;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 15px;
+            margin: auto;
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 22px;
+        }
+        input[type=text] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        button, input[type=submit] {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover, input[type=submit]:hover {
+            background: #0056b3;
+        }
+        p {
+            font-size: 16px;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            padding: 8px;
+            background: #f0f0f0;
+            margin-top: 5px;
+            border-radius: 4px;
+        }
+    </style>
+
+    <script>
+function submitQuiz(event) {
+    event.preventDefault();
+
+    let data = {
+        name: document.getElementById("name").value,
+        enroll: document.getElementById("enroll").value,
+        q1: document.querySelector('input[name="q1"]:checked')?.value || "",
+        q2: document.querySelector('input[name="q2"]:checked')?.value || "",
+        q3: document.querySelector('input[name="q3"]:checked')?.value || "",
+        q4: document.querySelector('input[name="q4"]:checked')?.value || "",
+        q5: document.querySelector('input[name="q5"]:checked')?.value || "",
+        q6: document.querySelector('input[name="q6"]:checked')?.value || "",
+        q7: document.querySelector('input[name="q7"]:checked')?.value || "",
+        q8: document.querySelector('input[name="q8"]:checked')?.value || "",
+        q9: document.querySelector('input[name="q9"]:checked')?.value || "",
+        q10: document.querySelector('input[name="q10"]:checked')?.value || ""
+    };
+
+    fetch("https://script.google.com/macros/s/AKfycbwF0xHqKWaMdXbBvIB2Wf3KrvjH_mQbVkhKpI2xNEEI66TLaUo9RJESDBl82RVG3ZMg/exec", {
+        method: "POST",
+        body: JSON.stringify(data)
+    }).then(() => {
+        alert("Quiz submitted successfully!");
+        location.reload();
+    });
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Web Technology Quiz</h1>
+
+    <!-- Student Details -->
+    <div id="details">
+        <p><strong>Enter Details to Start Quiz</strong></p>
+
+        <label>Name</label>
+        <input type="text" id="name">
+
+        <label>Enrollment Number</label>
+        <input type="text" id="enroll">
+
+        <button onclick="startQuiz()">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz" style="display:none;">
+
+        <form onsubmit="submitQuiz(event)">
+
+            <div class="question">
+                <p>1. HTML is used for:</p>
+                <label><input type="radio" name="q1"> Structure</label>
+                <label><input type="radio" name="q1"> Styling</label>
+                <label><input type="radio" name="q1"> Logic</label>
+                <label><input type="radio" name="q1"> Database</label>
+            </div>
+
+            <div class="question">
+                <p>2. Which tag creates a hyperlink?</p>
+                <label><input type="radio" name="q2"> &lt;a&gt;</label>
+                <label><input type="radio" name="q2"> &lt;link&gt;</label>
+                <label><input type="radio" name="q2"> &lt;url&gt;</label>
+                <label><input type="radio" name="q2"> &lt;href&gt;</label>
+            </div>
+
+            <div class="question">
+                <p>3. Which tag creates sections?</p>
+                <label><input type="radio" name="q3"> &lt;div&gt;</label>
+                <label><input type="radio" name="q3"> &lt;p&gt;</label>
+                <label><input type="radio" name="q3"> &lt;span&gt;</label>
+                <label><input type="radio" name="q3"> &lt;b&gt;</label>
+            </div>
+
+            <div class="question">
+                <p>4. Which attribute shows text if image fails?</p>
+                <label><input type="radio" name="q4"> alt</label>
+                <label><input type="radio" name="q4"> src</label>
+                <label><input type="radio" name="q4"> href</label>
+                <label><input type="radio" name="q4"> title</label>
+            </div>
+
+            <div class="question">
+                <p>5. Ordered list is used for:</p>
+                <label><input type="radio" name="q5"> Steps</label>
+                <label><input type="radio" name="q5"> Grocery</label>
+                <label><input type="radio" name="q5"> Dictionary</label>
+                <label><input type="radio" name="q5"> Marks</label>
+            </div>
+
+            <div class="question">
+                <p>6. Which tag collects user input?</p>
+                <label><input type="radio" name="q6"> &lt;form&gt;</label>
+                <label><input type="radio" name="q6"> &lt;div&gt;</label>
+                <label><input type="radio" name="q6"> &lt;p&gt;</label>
+                <label><input type="radio" name="q6"> &lt;table&gt;</label>
+            </div>
+
+            <div class="question">
+                <p>7. Which input hides characters?</p>
+                <label><input type="radio" name="q7"> password</label>
+                <label><input type="radio" name="q7"> text</label>
+                <label><input type="radio" name="q7"> email</label>
+                <label><input type="radio" name="q7"> number</label>
+            </div>
+
+            <div class="question">
+                <p>8. Dynamic HTML means:</p>
+                <label><input type="radio" name="q8"> Page changes without reload</label>
+                <label><input type="radio" name="q8"> Static page</label>
+                <label><input type="radio" name="q8"> Only HTML</label>
+                <label><input type="radio" name="q8"> Database use</label>
+            </div>
+
+            <div class="question">
+                <p>9. DOM represents document as:</p>
+                <label><input type="radio" name="q9"> Tree</label>
+                <label><input type="radio" name="q9"> Table</label>
+                <label><input type="radio" name="q9"> List</label>
+                <label><input type="radio" name="q9"> File</label>
+            </div>
+
+            <div class="question">
+                <p>10. ID attribute should be:</p>
+                <label><input type="radio" name="q10"> Unique</label>
+                <label><input type="radio" name="q10"> Same</label>
+                <label><input type="radio" name="q10"> Optional</label>
+                <label><input type="radio" name="q10"> Repeated</label>
+            </div>
+
+            <input type="submit" value="Submit Quiz">
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
